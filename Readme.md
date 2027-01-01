@@ -7,7 +7,7 @@ runners for building the releases in fewer efforts.
 
 - Flutter
 - Android SDK
-- JDK 17
+- Azul Zulu JDK 21
 
 ##### This supports currently building the following:
 

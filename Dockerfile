@@ -23,17 +23,17 @@ ENV PATH="$PATH:/app/.pub-cache/bin"
 
 RUN flutter doctor
 
-# Install JDK 17
+# Install Azul Zulu JDK 21
 RUN mkdir -p /opt/java
-RUN wget -q https://cdn.azul.com/zulu/bin/zulu17.54.21-ca-jdk17.0.13-linux_x64.zip -O /tmp/jdk17.zip \
-    && unzip /tmp/jdk17.zip -d /tmp/java \
-    && mv /tmp/java/zulu17.54.21-ca-jdk17.0.13-linux_x64/* /opt/java/ \
+RUN wget -q https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jdk21.0.13.1-linux_x64.zip -O /tmp/jdk21.zip \
+    && unzip /tmp/jdk21.zip -d /tmp/java \
+    && mv /tmp/java/zulu21.54.201-ca-jdk21.0.13.1-linux_x64/* /opt/java/ \
     && rm -rf /tmp/java \
-    && rm /tmp/jdk17.zip
+    && rm /tmp/jdk21.zip
 
 # Set environment variables
 ENV JAVA_HOME="/opt/java"
-ENV PATH="$PATH:$JAVA_HOME\bin"
+ENV PATH="$JAVA_HOME/bin:$PATH"
 
 # Install Android SDK
 RUN mkdir -p /opt/android-sdk/cmdline-tools
