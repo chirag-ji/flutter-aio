@@ -6,7 +6,7 @@ runners for building the releases in fewer efforts.
 #### This repository includes:
 
 - Flutter
-- Android SDK
+- Android SDK (API 36, Build Tools 36.0.0)
 - Azul Zulu JDK 21
 
 ##### This supports currently building the following:

@@ -21,8 +21,6 @@ ENV PATH="$PATH:/opt/flutter/bin"
 ENV PATH="$PATH:/opt/flutter/bin/cache/dart-sdk/bin"
 ENV PATH="$PATH:/app/.pub-cache/bin"
 
-RUN flutter doctor
-
 # Install Azul Zulu JDK 21
 RUN mkdir -p /opt/java
 RUN wget -q https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jdk21.0.13.1-linux_x64.zip -O /tmp/jdk21.zip \
@@ -47,8 +45,8 @@ ENV ANDROID_HOME="/opt/android-sdk"
 ENV ANDROID_SDK_ROOT="/opt/android-sdk"
 ENV PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools"
 
-# Accept licenses and install platforms
-# Adjust as needed
-RUN yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses || true
-RUN yes | sdkmanager --licenses && sdkmanager "platform-tools" "platforms;android-35"
+# Install the Android SDK for Flutter stable
+RUN yes | sdkmanager --licenses \
+    && sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
+RUN flutter doctor
